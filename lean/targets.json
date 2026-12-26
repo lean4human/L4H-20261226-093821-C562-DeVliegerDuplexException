@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-093821-C562-DeVliegerDuplexException",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e7d81613026a37fe561da8d3e9ef900fac587e926481141cf0f3edbc653c25e1",
+      "source": {
+        "revision": "ae720695f95067db517916924a5852a9c81678f1",
+        "path": "README.md",
+        "sha256": "9cfc880f6a283775e2b6bc264dd78c225fc6d3cbff462cdde68513e509ff9bc5",
+        "authors": [
+          "Michael De Vlieger"
+        ],
+        "locator": "Michael De Vlieger, OEIS A397128, revision twelve, lines five to eleven, paired runs and the question at the end of line eleven.",
+        "prior_credit": "Michael De Vlieger asked this in June 2026. His later note credits Yumihiro Fujikawa for a counterexample in a different sequence. The sequence conventions here draw on the Open Math Agents declaration by max-otc."
+      },
+      "reading": {
+        "en": {
+          "statement": "Cut between every two coprime neighbors. In the lexicographically least sequence, is there a two-term block $(k,m)$ after the initial $(12,18)$ such that $k$ and $m$ have exactly the same prime divisors but $k\\nmid m$? The terms are taken in their order of appearance.",
+          "title": "Does another two-term block in De Vlieger’s sequence fail divisibility",
+          "value": "The two entries must have the same prime divisors. Deciding divisibility also requires comparing their exponents in the order in which they occur."
+        },
+        "zh": {
+          "statement": "在每对互素的相邻项之间切开。在字典序最小的数列中，除了开头的 $(12,18)$，后面是否还有一个恰含两项的块 $(k,m)$，使 $k$ 和 $m$ 有完全相同的素因子，但 $k\\nmid m$？两项按出现顺序排列。",
+          "title": "De Vlieger 数列中还有前项不能整除后项的两项块吗",
+          "value": "两项必须有相同的素因子。要判断前项能否整除后项，还得按出现次序比较各个素因子的指数。"
+        }
+      }
+    }
+  }
 }
