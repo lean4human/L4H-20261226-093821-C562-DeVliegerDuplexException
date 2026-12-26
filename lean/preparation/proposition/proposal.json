@@ -1,0 +1,159 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lexicographically earliest",
+      "id": "least",
+      "lean_fragment": "∀ i : ℕ, (∀ j : ℕ, j < i → a j = b j) → a i ≤ b i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct numbers",
+      "id": "distinct",
+      "lean_fragment": "Function.Injective a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k in A332785",
+      "id": "eligible",
+      "lean_fragment": "∀ i, deVliegerEligible (a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "neither squarefree",
+      "id": "square",
+      "lean_fragment": "∃ p : ℕ, Nat.Prime p ∧ p ^ 2 ∣ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nor powerful",
+      "id": "single",
+      "lean_fragment": "∃ q : ℕ, Nat.Prime q ∧ q ∣ k ∧ ¬ q ^ 2 ∣ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any prime p",
+      "id": "prime",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → ∀ i : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "run of consecutive multiples",
+      "id": "start",
+      "lean_fragment": "p ∣ a i → (i = 0 ∨ ¬ p ∣ a (i - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "length exactly 2",
+      "id": "two",
+      "lean_fragment": "p ∣ a (i + 1) ∧ ¬ p ∣ a (i + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lexicographically earliest sequence",
+      "id": "exists",
+      "lean_fragment": "∃ a : ℕ → ℕ, deVliegerFirst a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "apart from the first",
+      "id": "later",
+      "lean_fragment": "0 < i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "coprime a(j) and a(j+1)",
+      "id": "left",
+      "lean_fragment": "Nat.Coprime (a (i - 1)) (a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "duplex blocks",
+      "id": "inside",
+      "lean_fragment": "¬ Nat.Coprime (a i) (a (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "coprime a(j) and a(j+1)",
+      "id": "right",
+      "lean_fragment": "Nat.Coprime (a (i + 1)) (a (i + 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rad(k) = rad(m)",
+      "id": "radicals",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → (p ∣ a i ↔ p ∣ a (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k does not divide m",
+      "id": "exception",
+      "lean_fragment": "¬ a i ∣ a (i + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae720695f95067db517916924a5852a9c81678f1",
+  "reading": {
+    "en": {
+      "contribution": "The two entries must have the same prime divisors. Deciding divisibility also requires comparing their exponents in the order in which they occur.",
+      "credit": "Michael De Vlieger asked this in June 2026. His later note credits Yumihiro Fujikawa for a counterexample in a different sequence. The sequence conventions here draw on the Open Math Agents declaration by max-otc.",
+      "motivation": "The first two entries share their prime divisors, yet the first does not divide the second. Is this exceptional behavior confined to the start?",
+      "statement": "Cut between every two coprime neighbors. In the lexicographically least sequence, is there a two-term block $(k,m)$ after the initial $(12,18)$ such that $k$ and $m$ have exactly the same prime divisors but $k\\nmid m$? The terms are taken in their order of appearance.",
+      "title": "Does another two-term block in De Vlieger’s sequence fail divisibility"
+    },
+    "zh": {
+      "contribution": "两项必须有相同的素因子。要判断前项能否整除后项，还得按出现次序比较各个素因子的指数。",
+      "credit": "Michael De Vlieger 于 2026 年 6 月提出此问。他在另一数列的注释中将该数列的反例归功于 Yumihiro Fujikawa。此处数列的约定参考了 Open Math Agents 中 max-otc 的题面。",
+      "motivation": "开头两项的素因子相同，前项却不整除后项。这种情况只在开头出现吗？",
+      "statement": "在每对互素的相邻项之间切开。在字典序最小的数列中，除了开头的 $(12,18)$，后面是否还有一个恰含两项的块 $(k,m)$，使 $k$ 和 $m$ 有完全相同的素因子，但 $k\\nmid m$？两项按出现顺序排列。",
+      "title": "De Vlieger 数列中还有前项不能整除后项的两项块吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-093821-C562-DeVliegerDuplexException",
+  "review_scope": {
+    "boundary_cases": "The first possible index is positive. Cuts are required on both outer edges and excluded on the inner edge. Order matters. The equal radical test uses the full prime divisor sets.",
+    "correspondence": {
+      "conclusion": "Some later block has length two, equal sets of prime divisors and failure of divisibility in the indicated direction.",
+      "correspondence": "The two exponent tests express the two exclusions in the entry. Every run start must have a second hit and a third miss. Comparing a term with every competitor agreeing at all previous indices imposes precisely lexicographic minimality. Ties at a given position impose no condition on later unequal prefixes.",
+      "definitions": "The index starts at zero, corresponding to position one in the entry. Values are positive naturals. Each has a squared prime factor and a prime factor with exponent exactly one. Run starts include index zero. All infinite valid sequences are competitors.",
+      "hypotheses": "Call a positive integer eligible if its prime factorization has one exponent at least two and another equal to one. Consider infinite sequences of distinct eligible integers. For each prime $p$, every maximal run of consecutive multiples of $p$ must have length exactly two, including runs starting at the first term. Take the lexicographically least of these sequences, comparing at the first difference.",
+      "reviewer": "site-review-8Eb2eyPKxX-mHaUfGsMyYPdXjHYNSH82mlchMUi9W9w",
+      "scope": "The first possible index is positive. Cuts are required on both outer edges and excluded on the inner edge. Order matters. The equal radical test uses the full prime divisor sets.",
+      "source_statement": "Cut between every two coprime neighbors. In the lexicographically least sequence, is there a two-term block $(k,m)$ after the initial $(12,18)$ such that $k$ and $m$ have exactly the same prime divisors but $k\\nmid m$? The terms are taken in their order of appearance."
+    },
+    "dependencies": "Prime divisibility and coprimality on natural numbers, injectivity and order.",
+    "domains": "The index starts at zero, corresponding to position one in the entry. Values are positive naturals. Each has a squared prime factor and a prime factor with exponent exactly one. Run starts include index zero. All infinite valid sequences are competitors.",
+    "nonvacuity": "The cited existence result provides a least valid infinite sequence. Its first entries are twelve, eighteen and one hundred seventy five.",
+    "preparer": "site-publication-ae720695f95067db517916924a5852a9c81678f1",
+    "reviewer": "site-review-8Eb2eyPKxX-mHaUfGsMyYPdXjHYNSH82mlchMUi9W9w",
+    "source_sha256": "9cfc880f6a283775e2b6bc264dd78c225fc6d3cbff462cdde68513e509ff9bc5",
+    "target_digest": "e7d81613026a37fe561da8d3e9ef900fac587e926481141cf0f3edbc653c25e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael De Vlieger"
+    ],
+    "locator": "Michael De Vlieger, OEIS A397128, revision twelve, lines five to eleven, paired runs and the question at the end of line eleven.",
+    "path": "README.md",
+    "prior_credit": "Michael De Vlieger asked this in June 2026. His later note credits Yumihiro Fujikawa for a counterexample in a different sequence. The sequence conventions here draw on the Open Math Agents declaration by max-otc.",
+    "revision": "ae720695f95067db517916924a5852a9c81678f1",
+    "sha256": "9cfc880f6a283775e2b6bc264dd78c225fc6d3cbff462cdde68513e509ff9bc5"
+  },
+  "source_digest": "9cfc880f6a283775e2b6bc264dd78c225fc6d3cbff462cdde68513e509ff9bc5",
+  "sources": {
+    "README.md": {
+      "sha256": "9cfc880f6a283775e2b6bc264dd78c225fc6d3cbff462cdde68513e509ff9bc5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef deVliegerEligible (k : ℕ) : Prop :=\n  0 < k ∧ (∃ p : ℕ, Nat.Prime p ∧ p ^ 2 ∣ k) ∧\n    ∃ q : ℕ, Nat.Prime q ∧ q ∣ k ∧ ¬ q ^ 2 ∣ k\n\ndef deVliegerValid (a : ℕ → ℕ) : Prop :=\n  Function.Injective a ∧ (∀ i, deVliegerEligible (a i)) ∧\n    ∀ p : ℕ, Nat.Prime p → ∀ i : ℕ,\n      p ∣ a i → (i = 0 ∨ ¬ p ∣ a (i - 1)) →\n        p ∣ a (i + 1) ∧ ¬ p ∣ a (i + 2)\n\ndef deVliegerFirst (a : ℕ → ℕ) : Prop :=\n  deVliegerValid a ∧ ∀ b : ℕ → ℕ, deVliegerValid b →\n    ∀ i : ℕ, (∀ j : ℕ, j < i → a j = b j) → a i ≤ b i\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, deVliegerFirst a ∧ ∃ i : ℕ,\n    0 < i ∧ Nat.Coprime (a (i - 1)) (a i) ∧\n    ¬ Nat.Coprime (a i) (a (i + 1)) ∧\n    Nat.Coprime (a (i + 1)) (a (i + 2)) ∧\n    (∀ p : ℕ, Nat.Prime p → (p ∣ a i ↔ p ∣ a (i + 1))) ∧\n    ¬ a i ∣ a (i + 1)\n",
+    "state": "preparing",
+    "target_digest": "e7d81613026a37fe561da8d3e9ef900fac587e926481141cf0f3edbc653c25e1"
+  },
+  "target_id": "proposition"
+}
