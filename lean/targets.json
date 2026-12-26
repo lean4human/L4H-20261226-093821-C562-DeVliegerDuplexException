@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e7d81613026a37fe561da8d3e9ef900fac587e926481141cf0f3edbc653c25e1",
-      "source": {
-        "revision": "ae720695f95067db517916924a5852a9c81678f1",
-        "path": "README.md",
-        "sha256": "9cfc880f6a283775e2b6bc264dd78c225fc6d3cbff462cdde68513e509ff9bc5",
-        "authors": [
-          "Michael De Vlieger"
-        ],
-        "locator": "Michael De Vlieger, OEIS A397128, revision twelve, lines five to eleven, paired runs and the question at the end of line eleven.",
-        "prior_credit": "Michael De Vlieger asked this in June 2026. His later note credits Yumihiro Fujikawa for a counterexample in a different sequence. The sequence conventions here draw on the Open Math Agents declaration by max-otc."
-      },
       "reading": {
         "en": {
           "statement": "Cut between every two coprime neighbors. In the lexicographically least sequence, is there a two-term block $(k,m)$ after the initial $(12,18)$ such that $k$ and $m$ have exactly the same prime divisors but $k\\nmid m$? The terms are taken in their order of appearance.",
@@ -35,7 +23,43 @@
           "title": "De Vlieger 数列中还有前项不能整除后项的两项块吗",
           "value": "两项必须有相同的素因子。要判断前项能否整除后项，还得按出现次序比较各个素因子的指数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first possible index is positive. Cuts are required on both outer edges and excluded on the inner edge. Order matters. The equal radical test uses the full prime divisor sets.",
+        "correspondence": {
+          "conclusion": "Some later block has length two, equal sets of prime divisors and failure of divisibility in the indicated direction.",
+          "correspondence": "The two exponent tests express the two exclusions in the entry. Every run start must have a second hit and a third miss. Comparing a term with every competitor agreeing at all previous indices imposes precisely lexicographic minimality. Ties at a given position impose no condition on later unequal prefixes.",
+          "definitions": "The index starts at zero, corresponding to position one in the entry. Values are positive naturals. Each has a squared prime factor and a prime factor with exponent exactly one. Run starts include index zero. All infinite valid sequences are competitors.",
+          "hypotheses": "Call a positive integer eligible if its prime factorization has one exponent at least two and another equal to one. Consider infinite sequences of distinct eligible integers. For each prime $p$, every maximal run of consecutive multiples of $p$ must have length exactly two, including runs starting at the first term. Take the lexicographically least of these sequences, comparing at the first difference.",
+          "reviewer": "site-review-8Eb2eyPKxX-mHaUfGsMyYPdXjHYNSH82mlchMUi9W9w",
+          "scope": "The first possible index is positive. Cuts are required on both outer edges and excluded on the inner edge. Order matters. The equal radical test uses the full prime divisor sets.",
+          "source_statement": "Cut between every two coprime neighbors. In the lexicographically least sequence, is there a two-term block $(k,m)$ after the initial $(12,18)$ such that $k$ and $m$ have exactly the same prime divisors but $k\\nmid m$? The terms are taken in their order of appearance."
+        },
+        "dependencies": "Prime divisibility and coprimality on natural numbers, injectivity and order.",
+        "domains": "The index starts at zero, corresponding to position one in the entry. Values are positive naturals. Each has a squared prime factor and a prime factor with exponent exactly one. Run starts include index zero. All infinite valid sequences are competitors.",
+        "evidence": {
+          "audit_sha256": "b52ccc59b4dbe3398eab414e228b8184bb22d029fd04c05f3824b1f5f4973bee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c90cd0343691d88c37155fb5767e104a30553abf3670e75061e738f104293ddf"
+        },
+        "nonvacuity": "The cited existence result provides a least valid infinite sequence. Its first entries are twelve, eighteen and one hundred seventy five.",
+        "preparer": "site-publication-ae720695f95067db517916924a5852a9c81678f1",
+        "reviewer": "site-review-8Eb2eyPKxX-mHaUfGsMyYPdXjHYNSH82mlchMUi9W9w",
+        "source_sha256": "9cfc880f6a283775e2b6bc264dd78c225fc6d3cbff462cdde68513e509ff9bc5",
+        "target_digest": "e7d81613026a37fe561da8d3e9ef900fac587e926481141cf0f3edbc653c25e1"
+      },
+      "source": {
+        "authors": [
+          "Michael De Vlieger"
+        ],
+        "locator": "Michael De Vlieger, OEIS A397128, revision twelve, lines five to eleven, paired runs and the question at the end of line eleven.",
+        "path": "README.md",
+        "prior_credit": "Michael De Vlieger asked this in June 2026. His later note credits Yumihiro Fujikawa for a counterexample in a different sequence. The sequence conventions here draw on the Open Math Agents declaration by max-otc.",
+        "revision": "ae720695f95067db517916924a5852a9c81678f1",
+        "sha256": "9cfc880f6a283775e2b6bc264dd78c225fc6d3cbff462cdde68513e509ff9bc5"
+      },
+      "state": "ready",
+      "target_digest": "e7d81613026a37fe561da8d3e9ef900fac587e926481141cf0f3edbc653c25e1"
     }
   }
 }
